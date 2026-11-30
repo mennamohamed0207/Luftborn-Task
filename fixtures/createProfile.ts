@@ -1,6 +1,6 @@
 import { test as base, expect, chromium, BrowserContext, Page } from '@playwright/test';
 
-const PROFILE_DIR = process.env.CHROME_PROFILE_DIR ?? 'C:\\chrome-automation-profile';
+const PROFILE_DIR = 'C:\\chrome-automation-profile';
 
 export const test = base.extend<{ context: BrowserContext; page: Page }>({
   context: async ({}, use) => {

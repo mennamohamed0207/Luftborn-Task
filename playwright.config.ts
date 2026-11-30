@@ -32,10 +32,7 @@ export default defineConfig({
     trace: 'on-first-retry',
     screenshot: 'only-on-failure',
     headless: false,
-    viewport: { width: 1366, height: 768 },
     video: 'on',
-    locale: 'en-US',
-    timezoneId: 'America/New_York',
     launchOptions: {
       slowMo: 30000,
       args: ['--disable-blink-features=AutomationControlled'],
