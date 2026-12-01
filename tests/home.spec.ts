@@ -29,5 +29,9 @@ test('Validate that you have landed on the main page.', async ({ page }) => {
     expect(count).toBeGreaterThan(0);
   });
 
+  await test.step('Choose filter transmission - Manual', async () => {
+    await searchResultsPage.applyFilter(appData.filter["category"], appData.filter["value"]);
+  });
+
 });
 

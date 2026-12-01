@@ -6,9 +6,9 @@ export const test = base.extend<{ context: BrowserContext; page: Page }>({
   context: async ({}, use) => {
     const context = await chromium.launchPersistentContext(PROFILE_DIR, {
       channel: 'chrome',
-      headless: true,
-      slowMo: 300,
-      args: ['--start-maximized', '--disable-blink-features=AutomationControlled'],
+      headless: false,
+      slowMo: 3000,
+      args: [ '--disable-blink-features=AutomationControlled'],
       ignoreDefaultArgs: ['--enable-automation'],       
     });
     await use(context);

@@ -18,7 +18,7 @@ export class SearchResultsPage {
         const filterOption = this.page.locator('summary').filter({ hasText: filterName });
         await filterOption.waitFor({ state: 'visible' });
         await filterOption.click();
-        await this.page.getByRole('link', { name: `${filterValue} (1) Items` }).click();
+        await this.page.getByRole('link', { name: `${filterValue}` }).click();
     }
     async getResultsCount(): Promise<number> {
         await this.resultsHeading.first().waitFor({ state: 'visible' });

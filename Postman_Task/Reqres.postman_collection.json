@@ -1,0 +1,563 @@
+{
+  "info": {
+    "_postman_id": "11d08cab-163a-4ff6-82b0-a4e2a723cf59",
+    "name": "Reqres",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "36356607",
+    "_collection_link": "https://go.postman.co/collection/36356607-11d08cab-163a-4ff6-82b0-a4e2a723cf59?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "[ListUsers] - Happy Path",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Verify that the returned status is 200\", function () {\n    pm.response.to.have.status(200);\n});\n\n\npm.test(\"Body matches the JSON schema\", () => {\n\nconst schema = {\n    properties: {\n        page: { type: \"number\" },\n        per_page: { type: \"number\" },\n        total: { type: \"number\" },\n        total_pages: { type: \"number\" },\n        data: {\n            type: \"array\",\n            properties: {\n                id: { type: \"number\" },\n                email: { type: \"string\" },\n                first_name: { type: \"string\" },\n                last_name: { type: \"string\" },\n                avatar: { type: \"string\" }\n\n            }\n        },\n        support: {\n            type:\"object\"\n        },\n        _meta: {\n            type:\"object\"\n        }\n    }\n};\n    pm.response.to.have.jsonSchema(schema);\n});\n\npm.test(\"Verify that the returned page matches the requested page\", function () {\n    const pageNumVal = pm.variables.get(\"pageNum\");\n    const response = pm.response.json();\n    pm.expect(response.page).to.eql(parseInt(pageNumVal));\n    \n});"
+            ]
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "    pm.variables.set(\"pageNum\",3)\r\n"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}users?page={{pageNum}}",
+          "host": [
+            "{{base_url}}users"
+          ],
+          "query": [
+            {
+              "key": "page",
+              "value": "{{pageNum}}"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "[ListUsers] - Negative Page Number",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Verify that the returned status is 400 Bad Request\", function () {\n    pm.response.to.have.status(400);\n});\n"
+            ]
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "    pm.variables.set(\"pageNum\",-1)\r\n"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}users?page={{pageNum}}",
+          "host": [
+            "{{base_url}}users"
+          ],
+          "query": [
+            {
+              "key": "page",
+              "value": "{{pageNum}}"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "[ListUsers] - Zero Page Number",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Verify that the returned status is 400 Bad Request\", function () {\n    pm.response.to.have.status(400);\n});\n"
+            ]
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "    pm.variables.set(\"pageNum\",0)\r\n"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}users?page={{pageNum}}",
+          "host": [
+            "{{base_url}}users"
+          ],
+          "query": [
+            {
+              "key": "page",
+              "value": "{{pageNum}}"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "[ListUsers] - Null Page Number",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Verify that the returned status is 200\", function () {\n    pm.response.to.have.status(200);\n});\n\n\npm.test(\"Body matches the JSON schema\", () => {\n\nconst schema = {\n    properties: {\n        page: { type: \"number\" },\n        per_page: { type: \"number\" },\n        total: { type: \"number\" },\n        total_pages: { type: \"number\" },\n        data: {\n            type: \"array\",\n            properties: {\n                id: { type: \"number\" },\n                email: { type: \"string\" },\n                first_name: { type: \"string\" },\n                last_name: { type: \"string\" },\n                avatar: { type: \"string\" }\n\n            }\n        },\n        support: {\n            type:\"object\"\n        },\n        _meta: {\n            type:\"object\"\n        }\n    }\n};\n    pm.response.to.have.jsonSchema(schema);\n});\n\n"
+            ]
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "    pm.variables.set(\"pageNum\",0)\r\n"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}users",
+          "host": [
+            "{{base_url}}users"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "[ListUsers] - Empty Page Number",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Verify that the returned status is 200\", function () {\n    pm.response.to.have.status(200);\n});\n\n\npm.test(\"Body matches the JSON schema\", () => {\n\nconst schema = {\n    properties: {\n        page: { type: \"number\" },\n        per_page: { type: \"number\" },\n        total: { type: \"number\" },\n        total_pages: { type: \"number\" },\n        data: {\n            type: \"array\",\n            properties: {\n                id: { type: \"number\" },\n                email: { type: \"string\" },\n                first_name: { type: \"string\" },\n                last_name: { type: \"string\" },\n                avatar: { type: \"string\" }\n\n            }\n        },\n        support: {\n            type:\"object\"\n        },\n        _meta: {\n            type:\"object\"\n        }\n    }\n};\n    pm.response.to.have.jsonSchema(schema);\n});\n\npm.test(\"Verify that the returned page matches the requested page\", function () {\n    const pageNumVal = pm.variables.get(\"pageNum\");\n    const response = pm.response.json();\n    pm.expect(response.page).to.eql(parseInt(pageNumVal));\n    \n});"
+            ]
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "    pm.variables.set(\"pageNum\",0)\r\n"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}users?pageNum= ",
+          "host": [
+            "{{base_url}}users"
+          ],
+          "query": [
+            {
+              "key": "pageNum",
+              "value": " "
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "[ListUsers] - Use Post Instead",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Verify that the returned status is 405 [Method not allowed]\", function () {\n    pm.response.to.have.status(405);\n});\n"
+            ]
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "    pm.variables.set(\"pageNum\",2)\r\n"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}users?page={{pageNum}}",
+          "host": [
+            "{{base_url}}users"
+          ],
+          "query": [
+            {
+              "key": "page",
+              "value": "{{pageNum}}"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "[CreateUser] - Happy Path",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Verify Status code is 201\", function () {\r\n    pm.response.to.have.status(201);\r\n});\r\n\r\npm.test(\"Body matches the JSON schema\", () => {\r\n\r\n    const schema = {\r\n        properties: {\r\n            name: { type: \"string\" },\r\n            job: { type: \"string\" },\r\n            id: { type: \"string\" },\r\n            createdAt: {\r\n                \"type\": \"string\",\r\n                \"format\": \"date-time\"\r\n            }\r\n        }\r\n    };\r\n    pm.response.to.have.jsonSchema(schema);\r\n});\r\n"
+            ]
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const names = [\"morpheus\", \"neo\", \"trinity\", \"smith\"];\r\nconst jobs = [\"leader\", \"developer\", \"tester\", \"admin\"];\r\n\r\npm.variables.set(\"name\", names[Math.floor(Math.random() * names.length)]);\r\npm.variables.set(\"job\", jobs[Math.floor(Math.random() * jobs.length)]);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"name\": \"{{name}}\",\r\n    \"job\": \"{{job}}\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}users",
+          "host": [
+            "{{base_url}}users"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "[CreateUser] - Use Get Instead",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Verify Status code is 405 [Method is not allowed]\", function () {\r\n    pm.response.to.have.status(405);\r\n});\r\n"
+            ]
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const names = [\"morpheus\", \"neo\", \"trinity\", \"smith\"];\r\nconst jobs = [\"leader\", \"developer\", \"tester\", \"admin\"];\r\n\r\npm.variables.set(\"name\", names[Math.floor(Math.random() * names.length)]);\r\npm.variables.set(\"job\", jobs[Math.floor(Math.random() * jobs.length)]);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"name\": \"{{name}}\",\r\n    \"job\": \"{{job}}\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}users",
+          "host": [
+            "{{base_url}}users"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "[CreateUser] - Empty name",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Verify Status code is 400\", function () {\r\n    pm.response.to.have.status(400);\r\n});\r\n"
+            ]
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const names = [\"morpheus\", \"neo\", \"trinity\", \"smith\"];\r\nconst jobs = [\"leader\", \"developer\", \"tester\", \"admin\"];\r\n\r\npm.variables.set(\"name\", names[Math.floor(Math.random() * names.length)]);\r\npm.variables.set(\"job\", jobs[Math.floor(Math.random() * jobs.length)]);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"name\": \"\",\r\n    \"job\": \"{{job}}\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}users",
+          "host": [
+            "{{base_url}}users"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "[CreateUser] - Null name",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Verify Status code is 400\", function () {\r\n    pm.response.to.have.status(400);\r\n});"
+            ]
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const names = [\"morpheus\", \"neo\", \"trinity\", \"smith\"];\r\nconst jobs = [\"leader\", \"developer\", \"tester\", \"admin\"];\r\n\r\npm.variables.set(\"name\", names[Math.floor(Math.random() * names.length)]);\r\npm.variables.set(\"job\", jobs[Math.floor(Math.random() * jobs.length)]);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"job\": \"{{job}}\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}users",
+          "host": [
+            "{{base_url}}users"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "[CreateUser] - Null job",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Verify Status code is 400\", function () {\r\n    pm.response.to.have.status(400);\r\n});"
+            ]
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const names = [\"morpheus\", \"neo\", \"trinity\", \"smith\"];\r\nconst jobs = [\"leader\", \"developer\", \"tester\", \"admin\"];\r\n\r\npm.variables.set(\"name\", names[Math.floor(Math.random() * names.length)]);\r\npm.variables.set(\"job\", jobs[Math.floor(Math.random() * jobs.length)]);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"name\": \"{{name}}\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}users",
+          "host": [
+            "{{base_url}}users"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "[CreateUser] - Empty job",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Verify Status code is 400\", function () {\r\n    pm.response.to.have.status(400);\r\n});"
+            ]
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const names = [\"morpheus\", \"neo\", \"trinity\", \"smith\"];\r\nconst jobs = [\"leader\", \"developer\", \"tester\", \"admin\"];\r\n\r\npm.variables.set(\"name\", names[Math.floor(Math.random() * names.length)]);\r\npm.variables.set(\"job\", jobs[Math.floor(Math.random() * jobs.length)]);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"name\": \"{{name}}\",\r\n    \"job\": \"\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}users",
+          "host": [
+            "{{base_url}}users"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "[CreateUser] - Without Body",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Verify Status code is 400\", function () {\r\n    pm.response.to.have.status(400);\r\n});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}users",
+          "host": [
+            "{{base_url}}users"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
